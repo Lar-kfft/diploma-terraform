@@ -87,7 +87,7 @@ resource "yandex_resourcemanager_folder_iam_member" "k8s_node_sa_vpc" {
   member    = "serviceAccount:${yandex_iam_service_account.k8s_node_sa.id}"
 }
 
-# ---------- Managed Kubernetes: региональный мастер + 2 узла ----------
+# ---------- Managed Kubernetes: региональный мастер (3 зоны) + 2 узла ----------
 
 resource "yandex_kubernetes_cluster" "main" {
   name       = "diploma-k8s"
@@ -105,6 +105,11 @@ resource "yandex_kubernetes_cluster" "main" {
       location {
         zone      = yandex_vpc_subnet.subnet_d.zone
         subnet_id = yandex_vpc_subnet.subnet_d.id
+      }
+
+      location {
+        zone      = yandex_vpc_subnet.subnet_e.zone
+        subnet_id = yandex_vpc_subnet.subnet_e.id
       }
     }
 
